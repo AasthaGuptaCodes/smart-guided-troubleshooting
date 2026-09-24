@@ -34,6 +34,7 @@ class SemanticCache:
 
         best_index = similarities.argmax()
         best_score = float(similarities[best_index])
+        print(f"[CACHE] best similarity: {best_score:.4f}")
 
         if best_score >= self.similarity_threshold:
             entry = self.entries[best_index]
