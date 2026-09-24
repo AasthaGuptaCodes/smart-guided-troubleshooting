@@ -1,6 +1,7 @@
 import os
 from typing import List
 
+from click import prompt
 from dotenv import load_dotenv
 from google import genai
 from google.genai import types
@@ -160,16 +161,15 @@ Troubleshooting content:
 Convert the SIIS knowledge into the required
 structured troubleshooting plan.
 """
-
+    print(f"[DEBUG] prompt length: {len(prompt)} characters")
     response = client.models.generate_content(
         model="gemini-3.5-flash-lite",
-        contents=[
-            SYSTEM_PROMPT,
-            prompt
-        ],
+        contents=prompt,
         config=types.GenerateContentConfig(
+            system_instruction=SYSTEM_PROMPT,
             response_mime_type="application/json",
             response_schema=ExtractedPlan,
+            temperature=0,
         ),
     )
 

@@ -70,21 +70,16 @@ def normalize_action(action):
 
 
 def order_actions(actions):
-    """
-    Keep normal actions first and critical actions last.
-    Preserve relative ordering otherwise.
-    """
+    priority = {
+        "auto": 10,
+        "manual": 50,
+        "critical": 90
+    }
 
-    normal = []
-    critical = []
-
-    for action in actions:
-        if action.category == "critical":
-            critical.append(action)
-        else:
-            normal.append(action)
-
-    return normal + critical
+    return sorted(
+        actions,
+        key=lambda action: priority.get(action.category, 50)
+    )
 
 
 def normalize_plan(plan):

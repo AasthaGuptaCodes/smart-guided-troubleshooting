@@ -1,3 +1,5 @@
+import json
+
 from app.pipeline.troubleshooting_engine import (
     TroubleshootingEngine
 )
@@ -21,64 +23,30 @@ print("Engine initialized.")
 query = (
     "My Galaxy S22 screen inputs are delayed and the touch "
     "responsiveness is laggy, causing a noticeable delay when "
-    "I try to interact with the phone. "
+    "I try to interact with the phone."
 )
 
 
 # ---------------------------------------------------------
-# Run troubleshooting
+# Run complete engine
 # ---------------------------------------------------------
 
 print("\nRunning troubleshooting engine...")
 
-result = engine.troubleshoot(
-    query
-)
+result = engine.troubleshoot(query)
 
 
 # ---------------------------------------------------------
-# Display result
+# Display final API response
 # ---------------------------------------------------------
 
 print("\n" + "=" * 70)
-print("FINAL RESULT")
+print("FINAL API RESPONSE")
 print("=" * 70)
 
-print("\nQuery:")
-print(result["query"])
-
-print("\nSIIS similarity:")
-print(result["siis_score"])
-
-print("\nTroubleshooting plan:")
 print(
-    result["plan"].model_dump_json(
+    json.dumps(
+        result,
         indent=2
     )
 )
-
-
-# ---------------------------------------------------------
-# Display resolved deeplinks
-# ---------------------------------------------------------
-
-print("\n" + "=" * 70)
-print("DEEPLINK RESOLUTION")
-print("=" * 70)
-
-for item in result["resolved_actions"]:
-
-    action = item["action"]
-
-    print(
-        f"\nAction: {action.actionName}"
-    )
-
-    print(
-        f"Category: {action.category}"
-    )
-
-    print(
-        "Deeplink:",
-        item["deeplink"]
-    )

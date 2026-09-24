@@ -1,15 +1,15 @@
-from app.pipeline.output_validator import normalize_plan
 from schema import ContextDeeplinkResponse
+from app.pipeline.output_validator import normalize_plan
+
 
 def build_output(plan, resolved_actions, score):
     """
-    Convert the extracted/normalized plan and resolved deeplinks
-    into the official ContextDeeplinkResponse structure.
+    Build and validate the final troubleshooting response.
     """
 
     plan = normalize_plan(plan)
 
-    contexts = []
+    actions = []
 
     for resolved in resolved_actions:
 
@@ -37,7 +37,7 @@ def build_output(plan, resolved_actions, score):
                 "actionableDeeplink": actionable_deeplink
             })
 
-        contexts.append({
+        actions.append({
             "actionName": action.actionName,
             "description": action.description,
             "stepGroups": step_groups,
@@ -49,12 +49,13 @@ def build_output(plan, resolved_actions, score):
             {
                 "goal": plan.goal,
                 "title": plan.title,
-                "actions": contexts,
+                "actions": actions,
                 "score": float(score)
             }
         ]
     }
 
+    # Final schema validation
     validated = ContextDeeplinkResponse.model_validate(result)
 
     return validated.model_dump(exclude_none=True)
