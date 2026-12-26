@@ -310,7 +310,7 @@
       "message": "View Hotspot Settings",
       "originalType": "onClickURL",
       "control_type": null,
-      "qna_description": "Automatically shares your mobile data with nearby Samsung devices signed in to your account.",
+      "qna_description": "Automatically shares your mobile data with nearby devices signed in to your account.",
       "validation": {
         "deeplink": "bixby://masked/val/44c1d2b68e",
         "key": "Auto Hotspot"
@@ -1018,7 +1018,7 @@
       "message": "Disable Continue on other devices",
       "originalType": "offURL",
       "control_type": 2,
-      "qna_description": "Lets you continue tasks on other Samsung devices, syncing calls, messages, and notes across devices.",
+      "qna_description": "Lets you continue tasks on other devices, syncing calls, messages, and notes across devices.",
       "validation": {
         "deeplink": "bixby://masked/val/351bc16f6a",
         "key": "Continue on other devices"
@@ -1031,7 +1031,7 @@
       "message": "Enable Continue on other devices",
       "originalType": "onURL",
       "control_type": 2,
-      "qna_description": "Lets you continue tasks on other Samsung devices, syncing calls, messages, and notes across devices.",
+      "qna_description": "Lets you continue tasks on other devices, syncing calls, messages, and notes across devices.",
       "validation": {
         "deeplink": "bixby://masked/val/351bc16f6a",
         "key": "Continue on other devices",
@@ -1144,7 +1144,7 @@
       "message": "View Send diagnostic data",
       "originalType": "onClickURL",
       "control_type": null,
-      "qna_description": "Sends diagnostic data to Samsung to help improve device performance and fix issues.",
+      "qna_description": "Sends diagnostic data to the device manufacturer to help improve device performance and fix issues.",
       "validation": {
         "deeplink": "bixby://masked/val/7ac3ba82c8",
         "key": "Send diagnostic data"
@@ -1590,7 +1590,7 @@
       "message": "View Update Settings",
       "originalType": "onClickURL",
       "control_type": null,
-      "qna_description": "Updates Samsung system apps to the latest versions for new features and bug fixes.",
+      "qna_description": "Updates system apps to the latest versions for new features and bug fixes.",
       "validation": {
         "deeplink": "bixby://masked/val/511a318020",
         "key": "Galaxy system app update"
@@ -1780,14 +1780,14 @@
     {
       "id": "DL-0129",
       "deeplink": "bixby://masked/act/72bfd7de6a",
-      "description": "Opens the sync with Samsung Cloud settings page in device Settings on the device.",
+      "description": "Opens the sync with cloud storage settings page in device Settings on the device.",
       "message": "View Sync Settings",
       "originalType": "onClickURL",
       "control_type": null,
-      "qna_description": "Syncs Bluetooth connections across your Samsung devices via Samsung Cloud for seamless switching.",
+      "qna_description": "Syncs Bluetooth connections across your devices via cloud storage for seamless switching.",
       "validation": {
         "deeplink": "bixby://masked/val/de5461e5e5",
-        "key": "Sync with Samsung Cloud"
+        "key": "Sync with cloud storage"
       }
     },
     {
@@ -1797,7 +1797,7 @@
       "message": "View Camera Share",
       "originalType": "onClickURL",
       "control_type": null,
-      "qna_description": "Lets you use your phone's camera as a webcam on other Samsung devices.",
+      "qna_description": "Lets you use your phone's camera as a webcam on other devices.",
       "validation": {
         "deeplink": "bixby://masked/val/ba647c3916",
         "key": "Camera Share"
@@ -1810,7 +1810,7 @@
       "message": "View Storage Share",
       "originalType": "onClickURL",
       "control_type": null,
-      "qna_description": "Lets you access files from one Samsung device on another for seamless cross-device file management.",
+      "qna_description": "Lets you access files from one device on another for seamless cross-device file management.",
       "validation": {
         "deeplink": "bixby://masked/val/35ae7024b4",
         "key": "Storage Share"
@@ -1952,27 +1952,27 @@
     {
       "id": "DL-0142",
       "deeplink": "bixby://masked/act/da2b3c058c",
-      "description": "Disables Samsung Keyboard sound via device Settings on the device.",
-      "message": "Disable Samsung Keyboard",
+      "description": "Disables Keyboard sound via device Settings on the device.",
+      "message": "Disable Keyboard",
       "originalType": "offURL",
       "control_type": 2,
-      "qna_description": "Plays a sound when typing on Samsung Keyboard, providing audio feedback for each keypress.",
+      "qna_description": "Plays a sound when typing on Keyboard, providing audio feedback for each keypress.",
       "validation": {
         "deeplink": "bixby://masked/val/46afd2e845",
-        "key": "Samsung Keyboard"
+        "key": "Keyboard"
       }
     },
     {
       "id": "DL-0143",
       "deeplink": "bixby://masked/act/5010d4834b",
-      "description": "Enables Samsung Keyboard sound via device Settings on the device.",
-      "message": "Enable Samsung Keyboard",
+      "description": "Enables Keyboard sound via device Settings on the device.",
+      "message": "Enable Keyboard",
       "originalType": "onURL",
       "control_type": 2,
-      "qna_description": "Plays a sound when typing on Samsung Keyboard, providing audio feedback for each keypress.",
+      "qna_description": "Plays a sound when typing on Keyboard, providing audio feedback for each keypress.",
       "validation": {
         "deeplink": "bixby://masked/val/46afd2e845",
-        "key": "Samsung Keyboard",
+        "key": "Keyboard",
         "resultType": "boolean",
         "condition": "equal",
         "value": "True"
@@ -1981,27 +1981,27 @@
     {
       "id": "DL-0144",
       "deeplink": "bixby://masked/act/aa70bb4543",
-      "description": "Disables Samsung Keyboard vibration via device Settings on the device.",
-      "message": "Disable Samsung Keyboard",
+      "description": "Disables Keyboard vibration via device Settings on the device.",
+      "message": "Disable Keyboard",
       "originalType": "offURL",
       "control_type": 2,
-      "qna_description": "Vibrates when typing on Samsung Keyboard, providing tactile feedback for each keypress.",
+      "qna_description": "Vibrates when typing on Keyboard, providing tactile feedback for each keypress.",
       "validation": {
         "deeplink": "bixby://masked/val/e73d56f5ca",
-        "key": "Samsung Keyboard"
+        "key": "Keyboard"
       }
     },
     {
       "id": "DL-0145",
       "deeplink": "bixby://masked/act/ae50b1f15f",
-      "description": "Enables Samsung Keyboard vibration via device Settings on the device.",
-      "message": "Enable Samsung Keyboard",
+      "description": "Enables Keyboard vibration via device Settings on the device.",
+      "message": "Enable Keyboard",
       "originalType": "onURL",
       "control_type": 2,
-      "qna_description": "Vibrates when typing on Samsung Keyboard, providing tactile feedback for each keypress.",
+      "qna_description": "Vibrates when typing on Keyboard, providing tactile feedback for each keypress.",
       "validation": {
         "deeplink": "bixby://masked/val/e73d56f5ca",
-        "key": "Samsung Keyboard",
+        "key": "Keyboard",
         "resultType": "boolean",
         "condition": "equal",
         "value": "True"
@@ -2273,7 +2273,7 @@
       "message": "View Multi control",
       "originalType": "onClickURL",
       "control_type": null,
-      "qna_description": "Lets you use one keyboard and mouse across multiple Samsung devices for seamless multi-device workflow.",
+      "qna_description": "Lets you use one keyboard and mouse across multiple devices for seamless multi-device workflow.",
       "validation": {
         "deeplink": "bixby://masked/val/06d6752782",
         "key": "Multi control"
@@ -5197,11 +5197,11 @@
     {
       "id": "DL-0378",
       "deeplink": "bixby://masked/act/b790d07e79",
-      "description": "Opens the auto capitalize on Samsung Keyboard settings page in device Settings on the device.",
+      "description": "Opens the auto capitalize on Keyboard settings page in device Settings on the device.",
       "message": "View Auto capitalize",
       "originalType": "onClickURL",
       "control_type": null,
-      "qna_description": "Automatically capitalizes the first letter of sentences on Samsung Keyboard for proper formatting.",
+      "qna_description": "Automatically capitalizes the first letter of sentences on Keyboard for proper formatting.",
       "validation": {
         "deeplink": "bixby://masked/val/cad0a49ba0",
         "key": "Auto capitalize"
@@ -5223,11 +5223,11 @@
     {
       "id": "DL-0380",
       "deeplink": "bixby://masked/act/979454ea32",
-      "description": "Opens the emoji suggestions on Samsung Keyboard settings page in device Settings on the device.",
+      "description": "Opens the emoji suggestions on Keyboard settings page in device Settings on the device.",
       "message": "View Suggest emojis",
       "originalType": "onClickURL",
       "control_type": null,
-      "qna_description": "Suggests emojis as you type on Samsung Keyboard for quick emoji insertion.",
+      "qna_description": "Suggests emojis as you type on Keyboard for quick emoji insertion.",
       "validation": {
         "deeplink": "bixby://masked/val/8aaaeba2d7",
         "key": "Suggest emojis"
@@ -5236,11 +5236,11 @@
     {
       "id": "DL-0381",
       "deeplink": "bixby://masked/act/3767051fad",
-      "description": "Opens the sticker suggestions on Samsung Keyboard settings page in device Settings on the device.",
+      "description": "Opens the sticker suggestions on Keyboard settings page in device Settings on the device.",
       "message": "View Suggest stickers",
       "originalType": "onClickURL",
       "control_type": null,
-      "qna_description": "Suggests stickers as you type on Samsung Keyboard for quick sticker sharing.",
+      "qna_description": "Suggests stickers as you type on Keyboard for quick sticker sharing.",
       "validation": {
         "deeplink": "bixby://masked/val/f716a2fba5",
         "key": "Suggest stickers"
@@ -5288,11 +5288,11 @@
     {
       "id": "DL-0385",
       "deeplink": "bixby://masked/act/6b38d2c42d",
-      "description": "Opens the number keys on Samsung Keyboard settings page in device Settings on the device.",
+      "description": "Opens the number keys on Keyboard settings page in device Settings on the device.",
       "message": "View Number keys",
       "originalType": "onClickURL",
       "control_type": null,
-      "qna_description": "Shows number keys on the first row of Samsung Keyboard for quick number access.",
+      "qna_description": "Shows number keys on the first row of Keyboard for quick number access.",
       "validation": {
         "deeplink": "bixby://masked/val/58220ff528",
         "key": "Number keys"
@@ -5301,7 +5301,7 @@
     {
       "id": "DL-0386",
       "deeplink": "bixby://masked/act/ad222a5f5d",
-      "description": "Opens the alternative characters on Samsung Keyboard settings page in device Settings on the device.",
+      "description": "Opens the alternative characters on Keyboard settings page in device Settings on the device.",
       "message": "View Alternative characters",
       "originalType": "onClickURL",
       "control_type": null,
@@ -5331,7 +5331,7 @@
       "message": "View Magnification Settings",
       "originalType": "onClickURL",
       "control_type": null,
-      "qna_description": "Enables swipe controls on Samsung Keyboard for cursor movement and text selection.",
+      "qna_description": "Enables swipe controls on Keyboard for cursor movement and text selection.",
       "validation": {
         "deeplink": "bixby://masked/val/44b265397c",
         "key": "Keyboard swipe controls"
@@ -5366,11 +5366,11 @@
     {
       "id": "DL-0391",
       "deeplink": "bixby://masked/act/ad146af36c",
-      "description": "Opens the phrase prediction on Samsung Keyboard settings page in device Settings on the device.",
+      "description": "Opens the phrase prediction on Keyboard settings page in device Settings on the device.",
       "message": "View Predict phrases",
       "originalType": "onClickURL",
       "control_type": null,
-      "qna_description": "Predicts entire phrases as you type on Samsung Keyboard for faster text entry.",
+      "qna_description": "Predicts entire phrases as you type on Keyboard for faster text entry.",
       "validation": {
         "deeplink": "bixby://masked/val/158c6c442f",
         "key": "Predict phrases"
@@ -5409,7 +5409,7 @@
       "message": "View Magnification Settings",
       "originalType": "onClickURL",
       "control_type": null,
-      "qna_description": "Sets how long to hold a key before alternate characters appear on Samsung Keyboard.",
+      "qna_description": "Sets how long to hold a key before alternate characters appear on Keyboard.",
       "validation": {
         "deeplink": "bixby://masked/val/aac688fedc",
         "key": "Keyboard touch and hold delay"
@@ -5422,7 +5422,7 @@
       "message": "View Touch and hold space bar",
       "originalType": "onClickURL",
       "control_type": null,
-      "qna_description": "Sets what happens when you touch and hold the space bar on Samsung Keyboard.",
+      "qna_description": "Sets what happens when you touch and hold the space bar on Keyboard.",
       "validation": {
         "deeplink": "bixby://masked/val/e9fbff43fd",
         "key": "Touch and hold space bar"
@@ -5435,7 +5435,7 @@
       "message": "View Magnification Settings",
       "originalType": "onClickURL",
       "control_type": null,
-      "qna_description": "Shows a toolbar on Samsung Keyboard for quick access to emojis, stickers, and settings.",
+      "qna_description": "Shows a toolbar on Keyboard for quick access to emojis, stickers, and settings.",
       "validation": {
         "deeplink": "bixby://masked/val/e4bcfc3762",
         "key": "Keyboard toolbar"
@@ -6544,7 +6544,7 @@
     {
       "id": "DL-0477",
       "deeplink": "bixby://masked/act/1ba70e2459",
-      "description": "Opens the battery status diagnosis settings page in Samsung Members on the device.",
+      "description": "Opens the battery status diagnosis settings page in the device support app on the device.",
       "message": "View Diagnose battery status",
       "originalType": "onClickURL",
       "control_type": null,
@@ -6557,14 +6557,14 @@
     {
       "id": "DL-0478",
       "deeplink": "bixby://masked/act/5930a08d3d",
-      "description": "Opens the device status diagnosis settings page in Samsung Members on the device.",
+      "description": "Opens the device status diagnosis settings page in the device support app on the device.",
       "message": "View Device Details",
       "originalType": "onClickURL",
       "control_type": null,
       "qna_description": "Runs a full device status diagnosis to detect hardware or software issues requiring attention.",
       "validation": {
         "deeplink": "bixby://masked/val/49cfc6cd2c",
-        "key": "Diagnose device status with Samsung Members App"
+        "key": "Diagnose device status with the device support app"
       }
     },
     {
@@ -6862,7 +6862,7 @@
       "message": "View Offline finding",
       "originalType": "onClickURL",
       "control_type": null,
-      "qna_description": "Lets other Samsung devices help find your lost device offline, even without internet connectivity.",
+      "qna_description": "Lets other devices help find your lost device offline, even without internet connectivity.",
       "validation": {
         "deeplink": "bixby://masked/val/ecd87d7a9e",
         "key": "Offline finding"
@@ -7195,14 +7195,14 @@
     {
       "id": "DL-0525",
       "deeplink": "bixby://masked/act/c8c7a1be2d",
-      "description": "Opens the Samsung account security settings page in device Settings on the device.",
-      "message": "View Samsung account security",
+      "description": "Opens the device account security settings page in device Settings on the device.",
+      "message": "View device account security",
       "originalType": "onClickURL",
       "control_type": null,
-      "qna_description": "Manages Samsung account security settings to protect your account and connected services.",
+      "qna_description": "Manages device account security settings to protect your account and connected services.",
       "validation": {
         "deeplink": "bixby://masked/val/8aad9a3bfd",
-        "key": "Samsung account security"
+        "key": "Device account security"
       }
     },
     {
@@ -7403,27 +7403,27 @@
     {
       "id": "DL-0541",
       "deeplink": "bixby://masked/act/066ffdf83a",
-      "description": "Disables data backup to Samsung Cloud via device Settings on the device.",
-      "message": "Disable Back up data (Samsung Cloud)",
+      "description": "Disables data backup to cloud storage via device Settings on the device.",
+      "message": "Disable Back up data (cloud storage)",
       "originalType": "offURL",
       "control_type": 2,
-      "qna_description": "Backs up your device data to Samsung Cloud so you can restore it if your device is lost or replaced.",
+      "qna_description": "Backs up your device data to cloud storage so you can restore it if your device is lost or replaced.",
       "validation": {
         "deeplink": "bixby://masked/val/266037d0c5",
-        "key": "Back up data (Samsung Cloud)"
+        "key": "Back up data (cloud storage)"
       }
     },
     {
       "id": "DL-0542",
       "deeplink": "bixby://masked/act/b3ed3ed663",
-      "description": "Enables data backup to Samsung Cloud via device Settings on the device.",
-      "message": "Enable Back up data (Samsung Cloud)",
+      "description": "Enables data backup to cloud storage via device Settings on the device.",
+      "message": "Enable Back up data (cloud storage)",
       "originalType": "onURL",
       "control_type": 2,
-      "qna_description": "Backs up your device data to Samsung Cloud so you can restore it if your device is lost or replaced.",
+      "qna_description": "Backs up your device data to cloud storage so you can restore it if your device is lost or replaced.",
       "validation": {
         "deeplink": "bixby://masked/val/266037d0c5",
-        "key": "Back up data (Samsung Cloud)",
+        "key": "Back up data (cloud storage)",
         "resultType": "boolean",
         "condition": "equal",
         "value": "True"
@@ -7462,7 +7462,7 @@
       "message": "View Quick Share",
       "originalType": "onClickURL",
       "control_type": null,
-      "qna_description": "Configures Quick Share to wirelessly send files, photos, and documents to nearby Samsung devices.",
+      "qna_description": "Configures Quick Share to wirelessly send files, photos, and documents to nearby devices.",
       "validation": {
         "deeplink": "bixby://masked/val/e2315e115d",
         "key": "Quick Share"
@@ -7527,7 +7527,7 @@
       "message": "View Send last location",
       "originalType": "onClickURL",
       "control_type": null,
-      "qna_description": "Sends the device's last known location to Samsung before the battery dies, helping you find it.",
+      "qna_description": "Sends the device's last known location to the device manufacturer before the battery dies, helping you find it.",
       "validation": {
         "deeplink": "bixby://masked/val/ae849b7aad",
         "key": "Send last location"
@@ -7873,24 +7873,24 @@
     {
       "id": "DL-0576",
       "deeplink": "bixby://masked/act/724ea74e66",
-      "description": "Opens the Samsung Care+ subscription details settings page in Samsung Warranty Care on the device.",
-      "message": "View Check Samsung Care+ subscription",
+      "description": "Opens the device protection plan subscription details settings page in the warranty support app on the device.",
+      "message": "View device protection plan subscription",
       "originalType": "onClickURL",
       "control_type": null,
-      "qna_description": "View your Samsung Care+ subscription details to check coverage status and plan benefits for your device.",
+      "qna_description": "View your device protection plan subscription details to check coverage status and plan benefits for your device.",
       "validation": {
         "deeplink": "bixby://masked/val/b9135febc1",
-        "key": "Check Samsung Care+ subscription"
+        "key": "Check device protection plan subscription"
       }
     },
     {
       "id": "DL-0577",
       "deeplink": "bixby://masked/act/29a6913bcd",
-      "description": "Opens the warranty period and coverage details settings page in Samsung Warranty Care on the device.",
+      "description": "Opens the warranty period and coverage details settings page in the warranty support app on the device.",
       "message": "View Warranty Details",
       "originalType": "onClickURL",
       "control_type": null,
-      "qna_description": "Check your device warranty period and coverage status to verify eligibility for repairs or Samsung Care+ services.",
+      "qna_description": "Check your device warranty period and coverage status to verify eligibility for repairs or device protection plan services.",
       "validation": {
         "deeplink": "bixby://masked/val/b9135febc1",
         "key": "Check warranty period"

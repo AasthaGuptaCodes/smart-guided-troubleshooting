@@ -62,7 +62,7 @@ class ExtractedPlan(BaseModel):
 SYSTEM_PROMPT = """
 You are a troubleshooting-plan extraction engine.
 
-Your job is to convert Samsung SIIS troubleshooting
+Your job is to convert SIIS troubleshooting
 knowledge into a structured troubleshooting plan.
 
 IMPORTANT RULES:
@@ -97,7 +97,7 @@ IMPORTANT RULES:
    do not invent button combinations unless the supplied
    SIIS content explicitly provides them.
 
-10. Do NOT invent Samsung settings, features, URLs,
+10. Do NOT invent device settings, features, URLs,
    deeplinks, or solutions.
 
 11. Each action must represent ONE physical screen
