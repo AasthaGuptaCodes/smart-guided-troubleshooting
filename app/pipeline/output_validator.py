@@ -1,5 +1,7 @@
 import re
 
+from schema import actionCategory
+
 
 def title_case_action_name(name: str) -> str:
     """
@@ -115,8 +117,8 @@ def normalize_category(action):
     name = action.actionName.lower()
 
     if name in CRITICAL_ACTIONS:
-        action.category = "critical"
+        action.category = actionCategory.critical
     elif name == "attempt to power on":
-        action.category = "manual"
+        action.category = actionCategory.manual
 
     return action

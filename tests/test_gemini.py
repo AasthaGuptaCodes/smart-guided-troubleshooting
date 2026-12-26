@@ -1,19 +1,20 @@
-import os
-from dotenv import load_dotenv
-from google import genai
+if __name__ == "__main__":
+    import os
+    from dotenv import load_dotenv
+    from google import genai
 
-load_dotenv()
+    load_dotenv()
 
-api_key = os.getenv("GEMINI_API_KEY")
+    api_key = os.getenv("GEMINI_API_KEY")
 
-if not api_key:
-    raise ValueError("GEMINI_API_KEY not found in .env")
+    if not api_key:
+        raise ValueError("GEMINI_API_KEY not found in .env")
 
-client = genai.Client(api_key=api_key)
+    client = genai.Client(api_key=api_key)
 
-interaction = client.interactions.create(
-    model="gemini-3.5-flash-lite",
-    input="Explain what a troubleshooting engine does in one sentence."
-)
+    interaction = client.interactions.create(
+        model="gemini-3.5-flash-lite",
+        input="Explain what a troubleshooting engine does in one sentence."
+    )
 
-print(interaction.output_text)
+    print(interaction.output_text)

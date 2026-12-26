@@ -1,10 +1,15 @@
 import time
 
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 
 from app.pipeline.troubleshooting_engine import TroubleshootingEngine
-from app.cache.semantic_cache import SemanticCache
+from app.cache.query_cache import QueryCache
+from app.extraction.structure_extractor import (
+    GEMINI_MODEL,
+    GeminiConfigurationError,
+    PlanExtractionError,
+)
 
 
 app = FastAPI(
@@ -14,7 +19,7 @@ app = FastAPI(
 
 # Initialize once when the server starts
 engine = TroubleshootingEngine()
-cache = SemanticCache()
+cache = QueryCache()
 
 
 class TroubleshootRequest(BaseModel):
@@ -35,7 +40,7 @@ def troubleshoot(request: TroubleshootRequest):
     start = time.perf_counter()
 
     # --------------------------------
-    # 1. Check semantic cache
+    # 1. Check query cache
     # --------------------------------
 
     cached = cache.get(request.query)
@@ -49,12 +54,12 @@ def troubleshoot(request: TroubleshootRequest):
 
         return {
             "query": request.query,
-            "response": cached["result"],
+            "response": cached,
             "meta": {
                 "latency_ms": latency_ms,
                 "cache_hit": True,
-                "cache_similarity": cached["similarity"],
-                "model": "semantic-cache",
+                "cache_similarity": 1.0,
+                "model": "query-cache",
                 "cost_usd": 0.0
             }
         }
@@ -63,18 +68,20 @@ def troubleshoot(request: TroubleshootRequest):
     # 2. Cache miss → run engine
     # --------------------------------
 
-    result = engine.troubleshoot(
-        request.query
-    )
+    try:
+        result = engine.troubleshoot(request.query)
+    except GeminiConfigurationError as exc:
+        raise HTTPException(status_code=503, detail="Troubleshooting is unavailable.") from exc
+    except PlanExtractionError as exc:
+        raise HTTPException(status_code=502, detail="Could not generate a troubleshooting plan.") from exc
 
     # --------------------------------
     # 3. Store result
     # --------------------------------
 
-    cache.set(
-        request.query,
-        result
-    )
+    matched = bool(result["contexts"])
+    if matched:
+        cache.set(request.query, result)
 
     latency_ms = round(
         (time.perf_counter() - start) * 1000,
@@ -88,7 +95,7 @@ def troubleshoot(request: TroubleshootRequest):
             "latency_ms": latency_ms,
             "cache_hit": False,
             "cache_similarity": None,
-            "model": "gemini-3.5-flash-lite",
+            "model": GEMINI_MODEL if matched else None,
             "cost_usd": 0.0
         }
     }
