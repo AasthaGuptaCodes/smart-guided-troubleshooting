@@ -1,25 +1,37 @@
 import os
+from functools import lru_cache
 from typing import List
 
-from click import prompt
 from dotenv import load_dotenv
 from google import genai
-from google.genai import types
-from pydantic import BaseModel
+from google.genai import errors, types
+from pydantic import BaseModel, ValidationError
+
+from schema import actionCategory
 
 
 # ---------------------------------------------------------
 # Load API key
 # ---------------------------------------------------------
 
-load_dotenv()
+GEMINI_MODEL = "gemini-3.5-flash-lite"
 
-api_key = os.getenv("GEMINI_API_KEY")
 
-if not api_key:
-    raise ValueError("GEMINI_API_KEY not found in .env")
+class PlanExtractionError(Exception):
+    """Gemini could not produce a valid troubleshooting plan."""
 
-client = genai.Client(api_key=api_key)
+
+class GeminiConfigurationError(Exception):
+    """The application is missing its Gemini credentials."""
+
+
+@lru_cache(maxsize=1)
+def get_gemini_client():
+    load_dotenv()
+    api_key = os.getenv("GEMINI_API_KEY")
+    if not api_key:
+        raise GeminiConfigurationError("GEMINI_API_KEY is not configured.")
+    return genai.Client(api_key=api_key)
 
 
 # ---------------------------------------------------------
@@ -33,7 +45,7 @@ class ExtractedStepGroup(BaseModel):
 class ExtractedAction(BaseModel):
     actionName: str
     description: str
-    category: str
+    category: actionCategory
     stepGroups: List[ExtractedStepGroup]
 
 
@@ -162,18 +174,18 @@ Convert the SIIS knowledge into the required
 structured troubleshooting plan.
 """
     print(f"[DEBUG] prompt length: {len(prompt)} characters")
-    response = client.models.generate_content(
-        model="gemini-3.5-flash-lite",
-        contents=prompt,
-        config=types.GenerateContentConfig(
-            system_instruction=SYSTEM_PROMPT,
-            response_mime_type="application/json",
-            response_schema=ExtractedPlan,
-            temperature=0,
-        ),
-    )
-
-    if response.parsed is None:
-        raise ValueError("Gemini did not return a parsed structured response.")
-
-    return response.parsed
+    client = get_gemini_client()
+    try:
+        response = client.models.generate_content(
+            model=GEMINI_MODEL,
+            contents=prompt,
+            config=types.GenerateContentConfig(
+                system_instruction=SYSTEM_PROMPT,
+                response_mime_type="application/json",
+                response_schema=ExtractedPlan,
+                temperature=0,
+            ),
+        )
+        return ExtractedPlan.model_validate(response.parsed)
+    except (errors.APIError, ValidationError) as exc:
+        raise PlanExtractionError("Gemini did not return a valid troubleshooting plan.") from exc

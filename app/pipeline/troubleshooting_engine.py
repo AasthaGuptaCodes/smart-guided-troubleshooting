@@ -14,8 +14,10 @@ class TroubleshootingEngine:
     def __init__(
         self,
         siis_path="data/siis_responses.json",
-        deeplink_path="data/deeplinks.json"
+        deeplink_path="data/deeplinks.json",
+        min_siis_score=0.30,
     ):
+        self.min_siis_score = min_siis_score
 
         # -------------------------------------------------
         # Load SIIS knowledge
@@ -54,8 +56,8 @@ class TroubleshootingEngine:
         )
 
     def troubleshoot(self, query):
-
-        import time
+        if not query.strip():
+            return {"contexts": []}
 
     # -----------------------------
     # START TIMING
@@ -83,6 +85,8 @@ class TroubleshootingEngine:
             return {"contexts": []}
 
         siis_response, siis_score = results[0]
+        if siis_score < self.min_siis_score:
+            return {"contexts": []}
 
     # -----------------------------
     # 2. GEMINI EXTRACTION
